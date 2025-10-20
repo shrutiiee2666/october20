@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy 4 Months 💖</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: "Poppins", "Segoe UI", Roboto, Arial, sans-serif;
+      overflow: hidden;
+      color: white;
+    }
+
+    /* Background image */
+    body {
+      background-image: url('background.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* overlay for readability */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.35));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+      opacity: 0; /* start invisible for intro animation */
+      transition: opacity 1s ease-in-out;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 5vw, 2.8rem);
+      margin: 0 0 12px 0;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.6);
+    }
+
+    #counter {
+      font-size: clamp(1rem, 4vw, 1.6rem);
+      margin-top: 6px;
+      line-height: 1.4;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.5);
+    }
+
+    #note {
+      font-size: clamp(0.9rem, 3vw, 1.2rem);
+      margin-top: 12px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+
+    footer {
+      position: absolute;
+      bottom: 18px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.95rem;
+      opacity: 0.95;
+    }
+
+    /* floating hearts */
+    .heart {
+      position: absolute;
+      pointer-events: none;
+      font-size: 22px;
+      animation: floatUp linear forwards;
+      opacity: 0.95;
+      transform: translateY(0) scale(1);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-650px) scale(1.2); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay" id="overlay">
+    <h1>Happy 4 Months, My Love 💕</h1>
+    <div id="counter">Loading...</div>
+    <div id="note">Every moment with you makes me happy🥺, i am so grateful for you😙, I love you so much my baby 🌏❤️</div>
+    <footer>— Yours, Shruti 💌</footer>
+  </div>
+
+  <script>
+    // 🌷 Set your relationship start date
+    const startDate = new Date("2025-06-20T00:00:00"); // CHANGE THIS TO YOUR DATE
+
+    // ====== Counter logic ======
+    function updateCounter() {
+      const now = new Date();
+      const diff = now - startDate;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("counter").innerHTML =
+        `We've been together for <b>${days}</b> days, <b>${hours}</b> hours, <b>${minutes}</b> minutes, and <b>${seconds}</b> seconds 💖`;
+    }
+
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    // ====== Floating hearts ======
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.top = (80 + Math.random() * 20) + "vh";
+      heart.style.fontSize = (16 + Math.random() * 24) + "px";
+      heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+
+    // create hearts rapidly during intro
+    let introInterval = setInterval(createHeart, 150);
+
+    // ====== Intro animation ======
+    window.onload = () => {
+      // show overlay after 3 seconds
+      setTimeout(() => {
+        document.getElementById("overlay").style.opacity = 1;
+        clearInterval(introInterval); // stop rapid intro hearts
+      }, 3000);
+    };
+
+    // keep floating hearts slowly after intro
+    setInterval(createHeart, 350);
+  </script>
+</body>
+</html>
